@@ -312,6 +312,12 @@
       gap: 12px;
     }
 
+    .btn-dashboard {
+      padding: 9px 16px;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+
     .mobile-toggle {
       display: none;
       align-items: center;
@@ -1422,12 +1428,22 @@
         display: flex;
       }
 
-      .mobile-toggle {
-        display: inline-flex;
+      .header-actions {
         margin-left: auto;
+        gap: 8px;
       }
 
-      .header-actions {
+      .btn-dashboard {
+        padding: 7px 11px;
+        font-size: 12px;
+        gap: 5px;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .header-actions .btn:not(.btn-dashboard) {
         display: none;
       }
     }
@@ -1464,14 +1480,6 @@
             <img src="Spotlex-World-Logo.png" alt="Spotlex World Environmental Solutions Logo" class="brand-logo-img" />
           </a>
 
-          <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
-
           <nav class="nav-menu" id="mainNav" aria-label="Primary Navigation">
             <a href="#top-anchor" class="nav-link active">Home</a>
             <a href="#history" class="nav-link">About &amp; History</a>
@@ -1483,6 +1491,19 @@
 
           <div class="header-actions">
             <a href="#quote" class="btn btn-primary">Get a Quote</a>
+            <a href="https://app.spotlexworld.com" class="btn btn-primary btn-dashboard">
+              <span>Dashboard</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1c0 .552.448 1 1 1h12c.552 0 1-.448 1-1v-1c0-2.761-3.134-5-7-5z"/>
+              </svg>
+            </a>
+            <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
           </div>
         </div>
       </header>
