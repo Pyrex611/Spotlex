@@ -282,30 +282,9 @@
     .brand-logo-img {
       height: 46px;
       width: auto;
-      max-width: 168px;
+      max-width: 180px;
       object-fit: contain;
       display: block;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.3px;
-      line-height: 1.15;
-    }
-
-    .brand-tagline {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      font-weight: 600;
     }
 
     .nav-menu {
@@ -335,12 +314,12 @@
 
     .mobile-toggle {
       display: none;
+      align-items: center;
+      justify-content: center;
       background: none;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 8px 10px;
       color: var(--dark-surface);
       cursor: pointer;
     }
@@ -381,34 +360,24 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
       gap: 44px;
       align-items: center;
     }
 
-    .hero-badge {
-      display: inline-block;
-      background-color: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      color: #f1fbf4;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+    .hero-copy {
+      min-width: 0;
     }
 
     .card-hero-body h1 {
       color: var(--white);
-      font-size: clamp(30px, 4vw, 46px);
+      font-size: clamp(28px, 4vw, 46px);
       line-height: 1.18;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 700;
     }
 
-    .card-hero-body p {
+    .card-hero-body .hero-subtext {
       color: #eaf5ee;
       font-size: 16.5px;
       margin-bottom: 24px;
@@ -453,13 +422,14 @@
       flex: none;
     }
 
-    /* Right-positioned framed hero visual */
+    /* Right-positioned image-only hero visual */
     .hero-media-card {
       background: var(--white);
       border-radius: 16px;
-      padding: 10px;
+      padding: 8px;
       box-shadow: 0 18px 36px rgba(15, 39, 25, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.65);
+      min-width: 0;
     }
 
     .hero-media-frame {
@@ -474,38 +444,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .hero-media-caption {
-      padding: 12px 10px 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--dark-surface);
-    }
-
-    .hero-media-caption strong {
-      display: block;
-      font-family: 'Poppins', sans-serif;
-      font-size: 14px;
-      color: var(--dark-surface);
-    }
-
-    .hero-media-caption span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .hero-media-pill {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-family: 'Poppins', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
 
     /* Dark CTA Card */
@@ -1320,21 +1258,96 @@
       }
 
       .brand-logo-img {
-        height: 38px;
-        max-width: 132px;
-      }
-
-      .brand-tagline {
-        display: none;
+        height: 40px;
+        max-width: 152px;
       }
 
       .card-hero-body {
-        padding: 32px 18px 36px;
+        padding: 28px 16px 32px;
       }
 
       .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 26px;
+        grid-template-columns: minmax(0, 1.25fr) minmax(110px, 0.72fr);
+        gap: 14px;
+        align-items: center;
+      }
+
+      .card-hero-body h1 {
+        font-size: clamp(20px, 5.2vw, 26px);
+        line-height: 1.2;
+        margin-bottom: 10px;
+      }
+
+      .card-hero-body .hero-subtext {
+        font-size: 13px;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+
+      .hero-cta-group {
+        gap: 8px;
+      }
+
+      .hero-cta-group .btn {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .hero-trust-list {
+        margin-top: 14px;
+        gap: 6px 12px;
+      }
+
+      .hero-trust-item {
+        font-size: 11.5px;
+        gap: 5px;
+      }
+
+      .hero-trust-check {
+        width: 15px;
+        height: 15px;
+        font-size: 10px;
+      }
+
+      .hero-media-card {
+        padding: 5px;
+        border-radius: 12px;
+      }
+
+      .hero-media-frame {
+        border-radius: 8px;
+        aspect-ratio: 1 / 1;
+      }
+
+      .posts-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 16px;
+        overflow-x: auto;
+        padding: 4px 2px 16px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary) var(--primary-light);
+      }
+
+      .posts-grid::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      .posts-grid::-webkit-scrollbar-track {
+        background: var(--primary-light);
+        border-radius: 999px;
+      }
+
+      .posts-grid::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 999px;
+      }
+
+      .post-card {
+        flex: 0 0 285px;
+        max-width: 285px;
+        scroll-snap-align: start;
       }
 
       .testimonial-card {
@@ -1364,7 +1377,7 @@
       }
 
       .mobile-toggle {
-        display: inline-block;
+        display: inline-flex;
       }
 
       .header-actions .btn {
@@ -1400,16 +1413,16 @@
     <div class="navbar-hero-card" id="navbarHeroCard">
       <header class="card-navbar" id="cardNavbar">
         <div class="header-inner">
-          <a href="#top-anchor" class="brand">
+          <a href="#top-anchor" class="brand" aria-label="Spotlex World Home">
             <img src="Spotlex-World-Logo.png" alt="Spotlex World Environmental Solutions Logo" class="brand-logo-img" />
-            <div class="brand-text">
-              <span class="brand-name">Spotlex World</span>
-              <span class="brand-tagline">Environmental Solutions</span>
-            </div>
           </a>
 
-          <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav">
-            Menu
+          <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
           </button>
 
           <nav class="nav-menu" id="mainNav" aria-label="Primary Navigation">
@@ -1431,10 +1444,9 @@
         <div class="card-hero-bg" aria-hidden="true"></div>
         <div class="card-hero-inner">
           <div class="hero-grid">
-            <div>
-              <span class="hero-badge">Leading a Clean Culture in Your Interest</span>
-              <h1>Practical environmental care built for clean, compliant spaces.</h1>
-              <p>From scheduled waste and septic management to cleaning, pest control, grounds upkeep, advisory, and workspace solutions, Spotlex World helps homes, businesses, and estates maintain higher standards every day.</p>
+            <div class="hero-copy">
+              <h1>Leading a Clean Culture in Your Interest</h1>
+              <p class="hero-subtext">Practical environmental care built for clean, compliant spaces.</p>
               <div class="hero-cta-group">
                 <a href="#quote" class="btn btn-primary">Get a Quote</a>
                 <a href="#services" class="btn btn-outline">Explore Services</a>
@@ -1443,19 +1455,13 @@
                 <span class="hero-trust-item"><span class="hero-trust-check" aria-hidden="true">&#10003;</span>7,050+ customers served</span>
                 <span class="hero-trust-item"><span class="hero-trust-check" aria-hidden="true">&#10003;</span>9 service lines</span>
                 <span class="hero-trust-item"><span class="hero-trust-check" aria-hidden="true">&#10003;</span>1,023 trees planted</span>
+                <span class="hero-trust-item"><span class="hero-trust-check" aria-hidden="true">&#10003;</span>25+ years</span>
               </div>
             </div>
 
             <div class="hero-media-card">
               <div class="hero-media-frame">
                 <img src="https://images.unsplash.com/photo-1652303518379-c0ef1c9fb2b1?auto=format&fit=crop&w=900&q=75" alt="Spotlex World field team on a client site in high-visibility safety wear" />
-              </div>
-              <div class="hero-media-caption">
-                <div>
-                  <strong>Sustainable Field &amp; Site Care</strong>
-                  <span>Rayfield, Jos &bull; Plateau State</span>
-                </div>
-                <span class="hero-media-pill">25+ Years</span>
               </div>
             </div>
           </div>
