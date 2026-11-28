@@ -2181,22 +2181,42 @@
       measureHeights();
       updateScrollShrink();
 
-      // Trigger Town-Crier modal once on initial load once widget handler is ready
+      // Trigger Town-Crier modal once after widget.js loads without repeated polling clicks
       const loadModalBtn = document.getElementById('townCrierLoadModalBtn');
       if (loadModalBtn) {
-        let attempts = 0;
-        const maxAttempts = 25;
-        const openTimer = setInterval(function () {
-          attempts += 1;
-          if (document.querySelector('[data-town-crier-modal-open], .town-crier-modal')) {
-            clearInterval(openTimer);
+        let hasTriggered = false;
+
+        function triggerModalOnce() {
+          if (hasTriggered) return;
+
+          const existingModal = document.querySelector(
+            '[role="dialog"], [data-town-crier-modal-open], [class*="town-crier"][class*="modal"], [id*="town-crier"]'
+          );
+          if (existingModal) {
+            hasTriggered = true;
             return;
           }
+
+          hasTriggered = true;
           loadModalBtn.click();
-          if (attempts >= maxAttempts) {
-            clearInterval(openTimer);
-          }
-        }, 250);
+        }
+
+        function scheduleOnceAfterFrame() {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(triggerModalOnce);
+          });
+        }
+
+        const widgetScript = document.querySelector('script[src*="town-crier/widget.js"]');
+        if (widgetScript) {
+          widgetScript.addEventListener('load', scheduleOnceAfterFrame, { once: true });
+        }
+
+        if (document.readyState === 'complete') {
+          scheduleOnceAfterFrame();
+        } else {
+          window.addEventListener('load', scheduleOnceAfterFrame, { once: true });
+        }
       }
 
       // Baseline quote form handler
